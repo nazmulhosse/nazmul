@@ -1,13 +1,16 @@
-# workspace ফোল্ডার থেকে চলে; রিপোর রুটের google-services.json পড়ে Firebase পুশ যোগ করে
-import json, os, sys
+# workspace ফোল্ডার থেকে চলে; রিপোর রুটের google-services*.json ফাইলগুলো থেকে প্যাকেজ মিলিয়ে Firebase পুশ যোগ করে
+import glob, json, os, sys
 
 pkg = json.load(open('config.json'))['app']['package']
-if not os.path.exists('../google-services.json'):
-    print('::warning::google-services.json নেই, পুশ ছাড়া বিল্ড হচ্ছে'); sys.exit(0)
-g = json.load(open('../google-services.json'))
-c = next((c for c in g['client'] if c['client_info']['android_client_info']['package_name'] == pkg), None)
+g = c = None
+for f in sorted(glob.glob('../google-services*.json')):
+    d = json.load(open(f, encoding='utf-8'))
+    m = next((x for x in d['client'] if x['client_info']['android_client_info']['package_name'] == pkg), None)
+    if m:
+        g, c = d, m
+        break
 if not c:
-    print('::warning::google-services.json-এ %s প্যাকেজ নেই, পুশ ছাড়া বিল্ড হচ্ছে' % pkg); sys.exit(0)
+    print('::warning::কোনো google-services*.json ফাইলে %s নেই, পুশ ছাড়া বিল্ড হচ্ছে' % pkg); sys.exit(0)
 
 def edit(path, pairs):
     s = open(path, encoding='utf-8').read()
