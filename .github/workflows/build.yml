@@ -126,6 +126,7 @@ jobs:
               f.write("\n".join(lines))
           EOF
           python3 generate_base.py
+          python3 ../fcm_patch.py
 
           # Generate Gradle wrapper (8.11.1 is the minimum for AGP 8.9.1, needed for API 36)
           gradle wrapper --gradle-version 8.11.1 --distribution-type bin
