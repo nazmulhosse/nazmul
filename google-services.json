@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1084831064310",
+    "project_id": "pizza-ebad2",
+    "storage_bucket": "pizza-ebad2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1084831064310:android:cce6e5943125101afe0cd7",
+        "android_client_info": {
+          "package_name": "com.myapp.pizzadondhamrai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcGREA5KyRdr_RoZ7Eg8X6vq1vb879L_M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
